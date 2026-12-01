@@ -14,12 +14,12 @@
   },
   "packageManager": "pnpm@11.5.2",
   "dependencies": {
-    "pdfjs-dist": "^6.4.299"
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "typescript": "~5.9.3",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
