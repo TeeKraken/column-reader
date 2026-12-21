@@ -1,9 +1,11 @@
 // Small fill-ins for browsers a year or two old (and Safari), which pdf.js
 // expects. Loaded on the page and inside the pdf.js worker.
 
-type IterableStream = ReadableStream & { [Symbol.asyncIterator]?: () => AsyncIterator<unknown> };
+// Its own shape, not ReadableStream's: newer TypeScript libs already declare the
+// iterator there, and we only add it where the browser lacks it.
+type IterableStream = { [Symbol.asyncIterator]?: (this: ReadableStream) => AsyncIterator<unknown> };
 
-const proto = (globalThis.ReadableStream?.prototype ?? null) as IterableStream | null;
+const proto = (globalThis.ReadableStream?.prototype ?? null) as unknown as IterableStream | null;
 if (proto && !proto[Symbol.asyncIterator]) {
   proto[Symbol.asyncIterator] = async function* (this: ReadableStream) {
     const reader = this.getReader();
